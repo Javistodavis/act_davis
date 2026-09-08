@@ -1,0 +1,55 @@
+import java.util.Scanner;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Scanner scanner = new Scanner(System.in);
+
+        // Valid account credentials
+        String validUsername = "admin";
+        String validPassword = "12345";
+
+        // Login
+        System.out.print("Enter Username: ");
+        String username = scanner.nextLine();
+
+        System.out.print("Enter Password: ");
+        String password = scanner.nextLine();
+
+        // TC1 - Valid Login
+        if (username.equals(validUsername) && password.equals(validPassword)) {
+
+            System.out.println("\nTC1 - VALID LOGIN");
+            System.out.println("===================================");
+            System.out.println("Enter Username: " + username);
+            System.out.println("Enter Password: " + password);
+            System.out.println("TC1 Result: Login Successful (PASS)");
+
+        // TC2 - Wrong Username
+        } else if (!username.equals(validUsername) && password.equals(validPassword)) {
+
+            System.out.println("\nTC2 - WRONG USERNAME");
+            System.out.println("===================================");
+            System.out.println("Enter Username: " + username);
+            System.out.println("Enter Password: " + password);
+            System.out.println("TC2 Result: Wrong Username (PASS)");
+
+        // TC3 - Wrong Password
+        } else if (username.equals(validUsername) && !password.equals(validPassword)) {
+
+            System.out.println("\nTC3 - WRONG PASSWORD");
+            System.out.println("===================================");
+            System.out.println("Enter Username: " + username);
+            System.out.println("Enter Password: " + password);
+            System.out.println("TC3 Result: Wrong Password (PASS)");
+
+        // Both username and password are wrong
+        } else {
+
+            System.out.println("\nInvalid Username and Password");
+        }
+
+        scanner.close();
+    }
+}
